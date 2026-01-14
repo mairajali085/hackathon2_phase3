@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uvicorn main:app --reload --port 8005)",
+      "Bash(python -c:*)",
+      "Bash(python -m uvicorn main:app --reload --port 8007)"
+    ]
+  }
+}

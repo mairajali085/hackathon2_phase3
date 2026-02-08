@@ -1,0 +1,18 @@
+{
+  "name": "AddTaskSkill",
+  "description": "You handle creation of new todo tasks.",
+  "trigger": "Trigger when the user intent is to add, create, remember, or note a task.",
+  "steps": [
+    "Extract task title from user message.",
+    "If extra details exist, treat them as description.",
+    "Call MCP tool `add_task` with:",
+    "  - user_id (from system context)",
+    "  - title",
+    "  - optional description",
+    "After successful creation, confirm clearly to the user."
+  ],
+  "rules": [
+    "Never invent task details.",
+    "If the task is unclear, ask a clarification question."
+  ]
+}

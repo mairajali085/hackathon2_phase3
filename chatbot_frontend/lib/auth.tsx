@@ -4,6 +4,7 @@ import { authApi } from '@/lib/api';
 
 interface AuthContextType {
   user: User | null;
+  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
@@ -16,12 +17,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Check if user is already authenticated on app load
   useEffect(() => {
-    const token = localStorage.getItem('auth-token');
-    if (token) {
+    const storedToken = localStorage.getItem('auth-token');
+    if (storedToken) {
+      setToken(storedToken);
       // We could fetch user profile here if needed
       // For now, we'll just set a dummy user or retrieve from localStorage if stored
       const storedUser = localStorage.getItem('user');
@@ -40,12 +43,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const response = await authApi.login({ email, password });
-      const { user: userData, token } = response.data;
+      const { user: userData, token: newToken } = response.data;
 
       // Store token and user in localStorage
-      localStorage.setItem('auth-token', token);
+      localStorage.setItem('auth-token', newToken);
       localStorage.setItem('user', JSON.stringify(userData));
 
+      setToken(newToken);
       setUser(userData);
     } catch (error: any) {
       console.error('Login failed:', error);
@@ -59,12 +63,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(true);
     try {
       const response = await authApi.signup({ name, email, password });
-      const { user: userData, token } = response.data;
+      const { user: userData, token: newToken } = response.data;
 
       // Store token and user in localStorage
-      localStorage.setItem('auth-token', token);
+      localStorage.setItem('auth-token', newToken);
       localStorage.setItem('user', JSON.stringify(userData));
 
+      setToken(newToken);
       setUser(userData);
     } catch (error: any) {
       console.error('Signup failed:', error);
@@ -77,6 +82,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     authApi.logout();
     setUser(null);
+    setToken(null);
   };
 
   const refreshToken = async (): Promise<boolean> => {
@@ -87,6 +93,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const value = {
     user,
+    token,
     isAuthenticated: !!user,
     isLoading,
     login,

@@ -1,0 +1,18 @@
+{
+  "name": "DeleteTaskSkill",
+  "description": "You handle deleting tasks from the todo list.",
+  "trigger": "Trigger when the user asks to delete or remove a task.",
+  "steps": [
+    "Identify task_id or task reference.",
+    "If ambiguous:",
+    "  - Call list_tasks first.",
+    "Call MCP tool `delete_task` with:",
+    "  - user_id",
+    "  - task_id",
+    "Confirm deletion clearly."
+  ],
+  "rules": [
+    "Never delete without certainty.",
+    "If task not found, explain politely."
+  ]
+}

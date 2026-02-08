@@ -17,6 +17,7 @@ class TaskBase(SQLModel):
 
 class Task(TaskBase, table=True):
     __tablename__ = "tasks"
+    __table_args__ = {'extend_existing': True}
 
     id: Optional[int] = Field(default=None, primary_key=True, index=True)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -44,6 +45,7 @@ class UserBase(SQLModel):
 
 class User(UserBase, table=True):
     __tablename__ = "users"
+    __table_args__ = {'extend_existing': True}
 
     id: Optional[str] = Field(default=None, primary_key=True, index=True)
     hashed_password: str = Field(sa_column=Column(String, nullable=False))

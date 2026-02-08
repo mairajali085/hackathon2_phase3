@@ -102,3 +102,20 @@ export const tasksApi = {
   toggleTaskCompletion: (userId: string, taskId: string, completed: boolean) =>
     api.patch(`/api/${userId}/tasks/${taskId}/complete`, { completed }),
 };
+
+export const chatApi = {
+  // Send a message to the chatbot
+  sendMessage: (userId: string, message: string, conversationId?: string) =>
+    api.post(`/api/${userId}/chat`, {
+      message,
+      conversation_id: conversationId,
+    }),
+
+  // Get user conversations
+  getUserConversations: (userId: string) =>
+    api.get(`/api/${userId}/conversations`),
+
+  // Get conversation history
+  getConversationHistory: (userId: string, conversationId: string) =>
+    api.get(`/api/${userId}/conversations/${conversationId}`),
+};

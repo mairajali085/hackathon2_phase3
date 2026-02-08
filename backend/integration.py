@@ -16,17 +16,27 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
+    # Try absolute imports first (when running as a module from project root or directly)
     from database.db import get_session
     from api.deps import get_current_user
     from utils.security import verify_token
     from models.task import User, Task
     from schemas.task import UserResponse
 except ImportError:
-    from .database.db import get_session
-    from .api.deps import get_current_user
-    from .utils.security import verify_token
-    from .models.task import User, Task
-    from .schemas.task import UserResponse
+    try:
+        # Try relative imports (when running as a module from project root)
+        from .database.db import get_session
+        from .api.deps import get_current_user
+        from .utils.security import verify_token
+        from .models.task import User, Task
+        from .schemas.task import UserResponse
+    except ImportError:
+        # Last resort: direct import
+        from backend.database.db import get_session
+        from backend.api.deps import get_current_user
+        from backend.utils.security import verify_token
+        from backend.models.task import User, Task
+        from backend.schemas.task import UserResponse
 
 
 class AgentIntegration:

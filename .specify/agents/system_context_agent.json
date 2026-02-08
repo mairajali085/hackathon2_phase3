@@ -1,0 +1,8 @@
+{
+  "name": "SystemContextAgent",
+  "description": "System Context: user_id: \"user_123\" email: \"user@email.com\"",
+  "context": {
+    "user_id": "user_123",
+    "email": "user@email.com"
+  }
+}

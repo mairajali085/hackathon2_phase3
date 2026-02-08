@@ -1,0 +1,25 @@
+{
+  "name": "TodoWorkflowAgent",
+  "description": "User Message processing workflow",
+  "workflow": [
+    "User Message",
+    "↓",
+    "AuthContextAgent (inject user_id/email)",
+    "↓",
+    "ConversationStateAgent (load history)",
+    "↓",
+    "TodoChatAgent (decide + tools)",
+    "↓",
+    "MCPTaskAgent (DB ops)",
+    "↓",
+    "TodoChatAgent (final reply)",
+    "↓",
+    "ConversationStateAgent (store response)"
+  ],
+  "components": {
+    "AuthContextAgent": "Injects user authentication context (user_id/email)",
+    "ConversationStateAgent": "Manages conversation history and state",
+    "TodoChatAgent": "Processes user requests and decides on actions",
+    "MCPTaskAgent": "Handles database operations for task management"
+  }
+}

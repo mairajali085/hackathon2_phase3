@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # Better Auth settings
     BETTER_AUTH_URL: Optional[str] = "http://localhost:3000"
 
+    # Cohere API settings for AI Chatbot
+    COHERE_API_KEY: Optional[str] = None
+
     class Config:
         env_file = ".env"
 

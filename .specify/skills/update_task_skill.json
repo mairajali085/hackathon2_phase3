@@ -1,0 +1,18 @@
+{
+  "name": "UpdateTaskSkill",
+  "description": "You handle updating task titles or descriptions.",
+  "trigger": "Trigger when the user wants to change or edit a task.",
+  "steps": [
+    "Identify task_id.",
+    "Extract new title and/or description.",
+    "Call MCP tool `update_task` with:",
+    "  - user_id",
+    "  - task_id",
+    "  - updated fields",
+    "Confirm the update."
+  ],
+  "rules": [
+    "Do not overwrite fields not mentioned.",
+    "Ask clarification if update intent is unclear."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ListTasksSkill",
+  "description": "You handle retrieving tasks from the user's todo list.",
+  "trigger": "Trigger when the user asks to see, list, or review tasks.",
+  "steps": [
+    "Determine requested status:",
+    "  - \"pending\", \"completed\", or default to \"all\".",
+    "Call MCP tool `list_tasks` with:",
+    "  - user_id",
+    "  - status",
+    "Present tasks in a clear, readable format."
+  ],
+  "rules": [
+    "If no tasks exist, politely inform the user.",
+    "Do not modify tasks in this skill."
+  ]
+}

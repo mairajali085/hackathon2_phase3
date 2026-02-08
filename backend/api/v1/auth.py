@@ -9,15 +9,24 @@ import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 try:
+    # Try absolute imports first (when running as a module from project root or directly)
     from database.db import get_session
     from models.task import User
     from schemas.task import LoginRequest, LoginResponse, SignupRequest, SignupResponse, UserResponse
     from utils.security import verify_password, get_password_hash, create_access_token
 except ImportError:
-    from ..database.db import get_session
-    from ..models.task import User
-    from ..schemas.task import LoginRequest, LoginResponse, SignupRequest, SignupResponse, UserResponse
-    from ..utils.security import verify_password, get_password_hash, create_access_token
+    try:
+        # Try relative imports (when running as a module from project root)
+        from ..database.db import get_session
+        from ..models.task import User
+        from ..schemas.task import LoginRequest, LoginResponse, SignupRequest, SignupResponse, UserResponse
+        from ..utils.security import verify_password, get_password_hash, create_access_token
+    except ImportError:
+        # Last resort: direct import
+        from backend.database.db import get_session
+        from backend.models.task import User
+        from backend.schemas.task import LoginRequest, LoginResponse, SignupRequest, SignupResponse, UserResponse
+        from backend.utils.security import verify_password, get_password_hash, create_access_token
 
 import uuid
 

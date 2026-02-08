@@ -15,10 +15,19 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Handle imports based on execution context
+import sys
+import os
+from pathlib import Path
+
+# Add the backend directory to the path to ensure imports work
+backend_dir = Path(__file__).parent.absolute()
+sys.path.insert(0, str(backend_dir))
+
 try:
     # Try absolute imports first (when running as a module from project root or directly)
     from api.v1.auth import router as auth_router
     from api.v1.tasks import router as tasks_router
+    from src.api.chat_router import router as chat_router  # Import chat router for Todo AI Chatbot
     from config import settings
     from integration import register_integration_endpoints
 except ImportError:
@@ -26,14 +35,24 @@ except ImportError:
         # Try relative imports (when running as a module from project root)
         from .api.v1.auth import router as auth_router
         from .api.v1.tasks import router as tasks_router
+        from .src.api.chat_router import router as chat_router  # Import chat router for Todo AI Chatbot
         from .config import settings
         from .integration import register_integration_endpoints
     except ImportError:
-        # If both fail, try another relative import pattern
-        from ..api.v1.auth import router as auth_router
-        from ..api.v1.tasks import router as tasks_router
-        from ..config import settings
-        from .integration import register_integration_endpoints
+        # If both fail, try importing as a package
+        try:
+            from .api.v1.auth import router as auth_router
+            from .api.v1.tasks import router as tasks_router
+            from .src.api.chat_router import router as chat_router  # Import chat router for Todo AI Chatbot
+            from .config import settings
+            from .integration import register_integration_endpoints
+        except ImportError:
+            # Last resort: direct import
+            from backend.api.v1.auth import router as auth_router
+            from backend.api.v1.tasks import router as tasks_router
+            from backend.src.api.chat_router import router as chat_router  # Import chat router for Todo AI Chatbot
+            from backend.config import settings
+            from backend.integration import register_integration_endpoints
 
 
 # Set up rate limiter
@@ -44,16 +63,20 @@ logger.info("Rate limiter initialized")
 def create_db_and_tables():
     from database.db import engine
     from models.task import User, Task  # Import models to register them
+    from models.conversation import Conversation  # Import new models
+    from models.message import Message  # Import new models
     from sqlmodel import SQLModel
     SQLModel.metadata.create_all(bind=engine)
     logger.info("Database tables created/check if they exist.")
 
-# Call this function to ensure tables exist
-create_db_and_tables()
-
 app = FastAPI(title=settings.PROJECT_NAME)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
 
 
 # Configure CORS
@@ -113,6 +136,7 @@ async def general_exception_handler(request, exc):
 # Include API routers
 app.include_router(auth_router, prefix=settings.API_V1_STR)
 app.include_router(tasks_router, prefix=settings.API_V1_STR)
+app.include_router(chat_router, prefix=settings.API_V1_STR)  # Include chat router for Todo AI Chatbot
 
 # Register integration endpoints with agents and skills
 register_integration_endpoints(app)

@@ -1,6 +1,9 @@
 import sqlite3
 from sqlmodel import SQLModel, create_engine
-from models.task import Task
+try:
+    from models.task import Task
+except ImportError:
+    from .models.task import Task
 import os
 
 # Database path
@@ -63,7 +66,10 @@ else:
 # Now try to recreate the table properly with SQLModel
 print("\nVerifying table structure with SQLModel...")
 try:
-    from database.db import engine as db_engine
+    try:
+        from database.db import engine as db_engine
+    except ImportError:
+        from .database.db import engine as db_engine
     SQLModel.metadata.create_all(bind=db_engine)
     print("SQLModel metadata synchronized successfully!")
 except Exception as e:

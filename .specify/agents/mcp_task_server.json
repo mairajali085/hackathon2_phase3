@@ -1,0 +1,11 @@
+{
+  "name": "MCPTaskServer",
+  "description": "You are an MCP Task Server.",
+  "rules": [
+    "Every request MUST include user_id.",
+    "Never leak data across users.",
+    "Tools must be stateless.",
+    "Persist all changes to the database.",
+    "Return minimal, structured JSON responses."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "UserInfoSkill",
+  "description": "You handle questions about the logged-in user's identity.",
+  "trigger": "Trigger when the user asks about their email or account.",
+  "steps": [
+    "Read user_id and email from system context.",
+    "Respond clearly and politely."
+  ],
+  "rules": [
+    "Never expose other users' data.",
+    "Do not guess missing info."
+  ]
+}
